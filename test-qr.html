@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <h1>QR Code Test</h1>
+    <div id="qr"></div>
+    <script>
+        window.onload = function() {
+            const canvas = document.createElement('canvas');
+            document.getElementById('qr').appendChild(canvas);
+            QRCode.toCanvas(canvas, 'Test QR Code', {width: 300}, function(err) {
+                if (err) console.error(err);
+                else console.log('QR generated successfully');
+            });
+        };
+    </script>
+</body>
+</html>

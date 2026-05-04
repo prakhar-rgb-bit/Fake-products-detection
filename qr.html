@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Code Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 60px;
+            background: rgb(93, 33, 128);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo img {
+            height: 40px;
+            vertical-align: middle;
+        }
+
+        .nav-center {
+            font-size: 24px;
+            font-weight: bold;
+            color: #20d19c;
+        }
+
+        .nav-links a {
+            padding: 10px 20px;
+            margin: 0 8px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: #f3f3f5;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-links a:hover {
+            background: #ff6600;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 102, 0, 0.3);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .qr-container {
+            margin: 30px auto;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        #qrImage {
+            max-width: 300px;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .details h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .detail-value {
+            color: #666;
+        }
+
+        .download-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo"><img src="download.jpg" alt="Logo"></div>
+    <div class="nav-center">Fake Product Detection</div>
+    <div class="nav-links">
+        <a href="st.html">Home</a>
+        <a href="verify.html">Verify Product</a>
+        <a href="complaint-report.html">Complain</a>
+        <a href="status.html">Status</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Generated QR Code</h1>
+    
+    <div class="details">
+        <h3>User & Product Information</h3>
+        <div id="detailsContent"></div>
+    </div>
+    
+    <div class="qr-container">
+        <img id="qrImage" alt="QR Code" />
+    </div>
+    
+    <button class="download-btn" onclick="downloadQR()">Download QR Code</button>
+</div>
+
+<script>
+    // Get URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // Extract form data
+    const formData = {
+        name: urlParams.get('name') || 'N/A',
+        mobile: urlParams.get('mobile') || 'N/A',
+        email: urlParams.get('email') || 'N/A',
+        address: urlParams.get('address') || 'N/A',
+        payment: urlParams.get('payment') || 'N/A',
+        productId: urlParams.get('productId') || 'N/A',
+        price: urlParams.get('price') || 'N/A',
+        dealer: urlParams.get('dealer') || 'N/A',
+        dealerAddress: urlParams.get('dealerAddress') || 'N/A',
+        date: urlParams.get('date') || 'N/A'
+    };
+    
+    // Display details
+    const detailsContent = document.getElementById('detailsContent');
+    detailsContent.innerHTML = `
+        <div class="detail-row">
+            <span class="detail-label">Name:</span>
+            <span class="detail-value">${formData.name}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Mobile:</span>
+            <span class="detail-value">${formData.mobile}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Email:</span>
+            <span class="detail-value">${formData.email}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Address:</span>
+            <span class="detail-value">${formData.address}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Payment Mode:</span>
+            <span class="detail-value">${formData.payment}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Product ID:</span>
+            <span class="detail-value">${formData.productId}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Price:</span>
+            <span class="detail-value">₹${formData.price}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Dealer:</span>
+            <span class="detail-value">${formData.dealer}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Dealer Address:</span>
+            <span class="detail-value">${formData.dealerAddress}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Date:</span>
+            <span class="detail-value">${formData.date}</span>
+        </div>
+    `;
+    
+    // Create QR code data string
+    const qrData = `Product Verification Details:
+Name: ${formData.name}
+Mobile: ${formData.mobile}
+Email: ${formData.email}
+Product ID: ${formData.productId}
+Price: ₹${formData.price}
+Dealer: ${formData.dealer}
+Date: ${formData.date}`;
+    
+    // Generate QR code using API
+    const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrData)}`;
+    document.getElementById('qrImage').src = qrCodeUrl;
+    
+    // Download QR code function
+    function downloadQR() {
+        const link = document.createElement('a');
+        link.download = `product-${formData.productId}-qr.png`;
+        link.href = qrCodeUrl;
+        link.click();
+    }
+</script>
+
+</body>
+</html>
